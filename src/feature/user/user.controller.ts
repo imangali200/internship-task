@@ -16,7 +16,7 @@ export class UserController {
     constructor(private readonly userService: UserService) { }
 
     @Post()
-    @Roles(UserRoles.AUTHOR)
+    @Roles(UserRoles.ADMIN)
     @ApiOperation({ summary: 'Create user' })
     create(@Body() createUserDto: CreateUserDto) {
         return this.userService.create(createUserDto);

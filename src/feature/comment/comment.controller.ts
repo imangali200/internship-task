@@ -16,8 +16,8 @@ export class CommentController {
     constructor(private readonly commentService: CommentService) { }
 
     @Post()
-    @Roles(UserRoles.AUTHOR)
-    @ApiOperation({ summary: 'Create comment (Only Author)' })
+    @Roles(UserRoles.USER)
+    @ApiOperation({ summary: 'Create comment' })
     create(@Req() req: any, @Body() createCommentDto: CreateCommentDto) {
         return this.commentService.create(req.user.id, createCommentDto);
     }
@@ -36,15 +36,15 @@ export class CommentController {
     }
 
     @Patch(':id')
-    @Roles(UserRoles.AUTHOR)
-    @ApiOperation({ summary: 'Update comment (Only Creator)' })
+    @Roles(UserRoles.USER)
+    @ApiOperation({ summary: 'Update comment' })
     update(@Req() req: any, @Param('id') id: string, @Body() updateCommentDto: UpdateCommentDto) {
         return this.commentService.update(id, req.user.id, updateCommentDto);
     }
 
     @Delete(':id')
-    @Roles(UserRoles.AUTHOR)
-    @ApiOperation({ summary: 'Delete comment (Only Creator)' })
+    @Roles(UserRoles.USER)
+    @ApiOperation({ summary: 'Delete comment' })
     remove(@Req() req: any, @Param('id') id: string) {
         return this.commentService.remove(id, req.user.id);
     }

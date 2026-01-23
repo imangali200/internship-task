@@ -5,7 +5,7 @@ A robust Task Management System built with [NestJS](https://nestjs.com), [Postgr
 ## 🚀 Features
 
 - **User Authentication**: Secure JWT-based auth with Access and Refresh tokens.
-- **User Management**: Role-based access control (ADMIN, AUTHOR, USER).
+- **User Management**: Role-based access control (ADMIN, USER).
 - **Task Management**: CRUD operations with automated ownership checks.
 - **Comment System**: Collaborative task commenting with author-level permissions.
 - **Swagger Documentation**: Auto-generated API specs.
